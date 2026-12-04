@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Play Online · DREADWOOD</title><meta name="theme-color" content="#251538">
-<meta name="description" content="Host or join a Dreadwood match over Tailscale. Build 19 or later.">
+<meta name="description" content="Host or join a Dreadwood match over Tailscale. Build 30, on Windows or Mac.">
 <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/app.css">
 <style>
@@ -39,28 +39,54 @@
   <header class="hdr"><a href="../"><img class="logo" src="../assets/img/logo.png" alt="DREADWOOD home" width="900" height="249"></a>
   <h1>Play online</h1></header>
   <p class="lede">Host or join a match over Tailscale</p>
-  <p class="meta">Dreadwood v19 or later · same build on every PC · port 24565 UDP</p>
+  <p class="meta">Dreadwood Build 30 (1.0.30) · same build on every computer · Windows and Mac · port 24565 UDP</p>
 
   <section class="panel">
     <h2>On this page</h2>
     <nav class="toc" aria-label="Sections">
+      <a href="#get"><span><span class="a">Windows and Mac</span><span class="b">Download, first launch, cross-play</span></span><span class="go" aria-hidden="true">›</span></a>
       <a href="#install"><span><span class="a">Install Tailscale</span><span class="b">Once per player</span></span><span class="go" aria-hidden="true">›</span></a>
       <a href="#host"><span><span class="a">Host a match</span><span class="b">One player runs it</span></span><span class="go" aria-hidden="true">›</span></a>
       <a href="#share"><span><span class="a">Share the address</span><span class="b">Copy and send</span></span><span class="go" aria-hidden="true">›</span></a>
       <a href="#join"><span><span class="a">Join</span><span class="b">Everyone else</span></span><span class="go" aria-hidden="true">›</span></a>
       <a href="#reconnect"><span><span class="a">Reconnecting</span><span class="b">Drops and Leave</span></span><span class="go" aria-hidden="true">›</span></a>
+      <a href="#play"><span><span class="a">During the match</span><span class="b">Turns, Undo, the end</span></span><span class="go" aria-hidden="true">›</span></a>
+      <a href="#feedback"><span><span class="a">Send a game log</span><span class="b">Share a game with us</span></span><span class="go" aria-hidden="true">›</span></a>
+      <a href="#limits"><span><span class="a">Good to know</span><span class="b">Networks and limits</span></span><span class="go" aria-hidden="true">›</span></a>
       <a href="#fix"><span><span class="a">Troubleshooting</span><span class="b">When it stalls</span></span><span class="go" aria-hidden="true">›</span></a>
     </nav>
-    <p class="note">The game refuses a different build with <b>Version mismatch</b>. The port is filled in automatically; nobody types it.</p>
+    <p class="note">The game refuses a different build with <b>Version mismatch</b> (or <b>Rules mismatch</b>). PC and Mac players can join the same match, as long as everyone is on the same build number. The port is filled in automatically; nobody types it.</p>
+  </section>
+
+  <section class="panel" id="get">
+    <h2>Windows and Mac</h2>
+    <p>Build 30 comes as a Windows zip and two macOS zips (each a zipped <span class="ui">Dreadwood.app</span>): one for Apple Silicon (arm64, for M1 or newer) and one for Intel (x86_64). Download the one for your computer and unzip it. Players on a PC and a Mac can play each other online. Everyone must be on the same build number, or the game refuses the connection with <b>Version mismatch</b>.</p>
+
+    <h3>On Windows</h3>
+    <ol>
+      <li>Unzip the download and open <span class="ui">Dreadwood.exe</span>.</li>
+      <li>The first time you host, Windows Firewall may ask for permission. Allow Dreadwood on private networks.</li>
+    </ol>
+
+    <h3>On a Mac</h3>
+    <p>To see which zip to pick, open the Apple menu and choose <span class="ui">About This Mac</span>. If it says <span class="ui">Chip: Apple M…</span>, use the Apple Silicon zip. If it says <span class="ui">Processor: Intel</span>, use the Intel zip. Unzip it and you'll get <span class="ui">Dreadwood.app</span>. You can leave it in Downloads or move it to Applications, then open it.</p>
+    <p>This build isn't signed or notarized by Apple, so macOS Gatekeeper warns the first time you open it. That's expected. After you've tried to open the app:</p>
+    <ol>
+      <li>Open <span class="ui">System Settings</span>.</li>
+      <li>Click <span class="ui">Privacy &amp; Security</span>, scroll down, and click <span class="ui">Open Anyway</span>.</li>
+      <li>When the warning appears again, click <span class="ui">Open</span>. You may need to enter your Mac password.</li>
+    </ol>
+    <p>After that, you can open Dreadwood by double-clicking it, like any other app. The <span class="ui">Open Anyway</span> button is available for about an hour after you try to open the app. If you don't see it, try opening Dreadwood once more, then go straight back to Privacy &amp; Security.</p>
+    <p class="note">On older macOS, you can Control-click <span class="ui">Dreadwood.app</span>, choose <span class="ui">Open</span>, then click <span class="ui">Open</span> in the dialog.</p>
   </section>
 
   <section class="panel" id="install">
     <h2>Install Tailscale</h2>
     <p>Every player does this once. The host and the joiners must be in the <b>same tailnet</b>.</p>
     <ol>
-      <li>Install Tailscale for Windows from <a href="https://tailscale.com/download" target="_blank" rel="noopener">tailscale.com/download</a>.</li>
+      <li>Install Tailscale for Windows or macOS from <a href="https://tailscale.com/download" target="_blank" rel="noopener">tailscale.com/download</a>.</li>
       <li>Sign in. The host invites the others from the Tailscale admin console (<b>Users → Invite users</b>), or shares the machine (<b>Machines → … → Share</b>).</li>
-      <li>Confirm the Tailscale tray icon says <span class="ui">Connected</span>.</li>
+      <li>Confirm the Tailscale icon in the tray (Windows) or the menu bar (Mac) says <span class="ui">Connected</span>.</li>
     </ol>
   </section>
 
@@ -76,9 +102,11 @@
     <figure class="fig"><img src="../assets/online/02_play_online_menu.jpg" width="1280" height="720" alt="Play Online menu: Host a match, Join a match, How to play online"></figure>
     <ol start="3">
       <li>Under <span class="ui">YOUR NAME</span>, enter a name. Under <span class="ui">SEATS</span>, pick 2, 3 or 4. Under <span class="ui">MODE</span>, pick Beginner, Deadly or Immortal.</li>
+      <li>In the Lobby, each seat can be <span class="ui">Open</span> (for a player who joins), yours, or <span class="ui">Computer</span>. A seat set to Computer is played by the host's game.</li>
       <li>Click <span class="ui">Start hosting</span>. The Lobby opens.</li>
     </ol>
     <figure class="fig"><img src="../assets/online/03_host_a_match.jpg" width="1280" height="720" alt="Host a match: name, seats, mode, Start hosting"></figure>
+    <p>To find or gather players, click <span class="ui">Invite friends on Discord</span> on the Host a match or Join a match screen, or <span class="ui">Discord</span> on the main menu. The game creates a fresh invite, copies it, and opens it. Each invite works up to four times and lasts 24 hours. Use the one the game just made; there isn't a standing invite link on this site.</p>
   </section>
 
   <section class="panel" id="share">
@@ -111,9 +139,46 @@
     <ul>
       <li>A drop mid-match shows <b>Connection lost. Reconnecting...</b> and retries every 3 seconds for about 2 minutes. Everyone else sees <b>Waiting for &lt;name&gt; to reconnect...</b>.</li>
       <li>If it gives up with <b>Could not reconnect to the host.</b>, go to <span class="ui">Play Online</span> → <span class="ui">Join a match</span> with the same name and address. The seat comes back.</li>
-      <li><span class="ui">Leave</span> quits the lobby or match. If the host leaves, the match ends.</li>
+      <li>The host's pause overlay also has <span class="ui">Let the Computer play their seat</span>. The match then carries on with the Computer in that seat. If the player comes back later, they watch the rest of the game.</li>
+      <li>Once a game is over, nobody waits for anyone. Closing the game then is fine.</li>
+      <li><span class="ui">Leave</span> quits the lobby or match. If the host leaves mid-match, the match ends: the others see <b>Connection lost. Reconnecting...</b> and then <b>Could not reconnect to the host.</b></li>
     </ul>
     <figure class="fig"><img src="../assets/online/07_waiting_for_player.jpg" width="1280" height="720" alt="Waiting for a player to reconnect overlay"></figure>
+  </section>
+
+  <section class="panel" id="play">
+    <h2>During the match</h2>
+    <ul>
+      <li>Turns go clockwise. Only the player whose turn it is can act; everyone else watches the moves play out.</li>
+      <li>Plan your actions, then <span class="ui">Commit</span>. <span class="ui">Undo</span> takes back your planned actions before you commit, online too.</li>
+      <li><span class="ui">Rewind</span> (taking back whole turns) is never available online.</li>
+      <li>Ability cards, hazards, Dynamite and the Hazard Draft (Immortal) all work online, the same as on one screen.</li>
+      <li>When the game ends, everyone gets the end screen.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="feedback">
+    <h2>Send a game log</h2>
+    <p>If something went wrong, or you just want to send a game you played, use <span class="ui">Send game log</span>. You'll find it:</p>
+    <ul>
+      <li>On the victory or end screen, near the bottom</li>
+      <li>On the pause menu during a game (press Escape, or the menu button in the bottom-left corner)</li>
+      <li>On the <span class="ui">You're out</span> screen, if you're eliminated before the game ends</li>
+      <li>Under <span class="ui">Review a game</span> on the main menu. While you're looking at a specific game, the button is labeled <span class="ui">Send this log</span>.</li>
+    </ul>
+    <p class="note">From Build 30 these buttons are testing tools. Turn them on in <span class="ui">Settings</span> → <span class="ui">Advanced</span> → <span class="ui">Dev Mode</span>. Dev Mode is off on a new install.</p>
+    <p><span class="ui">Send game log</span> saves the log as a zip (usually on your Desktop), opens that folder, and starts an email to <a href="mailto:playdreadwood@gmail.com">playdreadwood@gmail.com</a> with the details filled in. Attach the saved zip before you send it — an email link can't attach the file for you.</p>
+    <p>If you use Gmail in a browser, or you don't have a mail app set up, click <span class="ui">Copy log</span> instead. It's next to Send game log on the end screen, the pause menu, and the review screens. Paste that into a new email to <a href="mailto:playdreadwood@gmail.com">playdreadwood@gmail.com</a>.</p>
+  </section>
+
+  <section class="panel" id="limits">
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Tailscale is the easy way.</b> Dreadwood has no server of its own. The host's computer runs the match, and Tailscale connects everyone to it, even through home routers. When it can't connect two computers directly, Tailscale relays the traffic. That still works, just with a little more delay.</li>
+      <li><b>Without Tailscale:</b> players on the same home network can use the LAN address the Lobby shows. Over the internet without Tailscale, the host has to forward <b>UDP port 24565</b> on their router to their computer and share their public IP address. That's for experienced users only.</li>
+      <li>The host's computer has to stay on and in the game for the whole match. Online matches aren't saved: if the host quits, that match is over.</li>
+      <li>Up to 4 seats per match, in any mix of people and Computer seats.</li>
+    </ul>
   </section>
 
   <section class="panel" id="fix">
@@ -121,11 +186,17 @@
     <table class="fix">
       <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
       <tbody>
-        <tr><td>Joining sits on Connecting…, port 24565</td><td>Both PCs must show <b>Connected</b> in Tailscale and share a tailnet. Ping the host's 100.x address.</td></tr>
-        <tr><td>Version mismatch</td><td>Everyone installs the same Dreadwood build (v19 or later).</td></tr>
+        <tr><td>Joining sits on Connecting…, port 24565</td><td>Every computer must show <b>Connected</b> in Tailscale and share a tailnet. Ping the host's 100.x address.</td></tr>
+        <tr><td>Version mismatch</td><td>Everyone installs the same Dreadwood build number (Build 30). A Windows player and a Mac player can join each other, but not across different builds.</td></tr>
+        <tr><td>Rules mismatch</td><td>Same fix as Version mismatch: everyone installs the same download.</td></tr>
+        <tr><td>This room is full</td><td>Every seat is taken. The host adds a seat (or sets a Computer seat back to Open) before starting.</td></tr>
+        <tr><td>This match has already started</td><td>Only the players who started a match can rejoin it. Wait for the next one.</td></tr>
+        <tr><td>Stuck on Waiting for &lt;name&gt;</td><td>Wait for them to rejoin, or the host clicks <b>Let the Computer play their seat</b>.</td></tr>
         <tr><td>No address in the Lobby</td><td>Start Tailscale, reopen the Lobby, use <b>Copy address</b>.</td></tr>
         <tr><td>Windows Firewall prompt on first host</td><td>If Windows Firewall asks, allow Dreadwood on private networks.</td></tr>
+        <tr><td>Mac warns the first time you open the game</td><td>That's expected: this build isn't signed by Apple. Try opening it, then go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. On older macOS, Control-click the app and choose <b>Open</b>.</td></tr>
         <tr><td>Works on the LAN but not over the internet</td><td>Use the Tailscale 100.x address, not a LAN 192.168 or 10.x address.</td></tr>
+        <tr><td>Mail app doesn't open, or you use webmail</td><td>Turn on Dev Mode (Settings → Advanced), then click <b>Copy log</b> and paste it into an email to playdreadwood@gmail.com. If you used Send game log, attach the zip from the folder that opened (usually your Desktop).</td></tr>
         <tr><td>Still stuck</td><td>Open <b>How to play online</b> in the game for this guide.</td></tr>
       </tbody>
     </table>
